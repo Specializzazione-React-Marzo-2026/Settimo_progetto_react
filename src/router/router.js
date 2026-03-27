@@ -1,6 +1,8 @@
 import { createBrowserRouter } from "react-router";
 import Homepage from "../views/Homepage";
 import Info from "../views/Info";
+import { info_loader, info_details_loader } from "./loader";
+import Detail from "../views/Detail";
 import Layout from "../layouts/layout";
 import routes from "./routes";
 import Auth from "../layouts/auth";
@@ -20,7 +22,14 @@ const router = createBrowserRouter([
             {
                 path: routes.info,
                 Component: Info,
+                loader: info_loader,
             },
+            {   
+                path: routes.info_details,
+                Component: Detail, 
+                loader: info_details_loader,
+
+            }
         ],
     },
     {
